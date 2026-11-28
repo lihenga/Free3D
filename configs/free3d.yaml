@@ -1,0 +1,56 @@
+# Paper method. Undisclosed implementation choices are listed in docs/reproduction.md.
+general:
+  epochs: 1024
+  val_interval: 10
+  seed: 17
+  seeds: [17, 29, 43, 71, 101, 131, 173, 211]
+  fp16: true
+  num_workers: 4
+data:
+  train_manifest: data/pseudo/train.jsonl
+  val_manifest: data/benchmarks/scannet40.jsonl
+  voxel_size: 0.05
+  max_scene_size: 40.0
+  num_query: 4
+model:
+  embedding_dim: 256
+  mlp_dim: 1024
+  num_clicks: 10
+  ir: true
+  fac: true
+  channels: [32, 64, 128, 256, 512]
+  block_reps: 2
+  expansion: 4
+  layer_scale: 0.000001
+  backend: torch
+  click_policy: largest_error
+optimizer:
+  lr: 0.0001
+  weight_decay: 0.05
+lr_scheduler:
+  power: 0.9
+teacher:
+  sam_checkpoint: checkpoints/sam_vit_h_4b8939.pth
+  sam_model: vit_h
+  moge_model: Ruicheng/moge-2-vitl
+  resolution_level: 9
+  fp16: true
+  frame_stride: 100
+  min_voxels: 1
+  max_frame_fraction: 0.6
+  reject_border: true
+  reject_disconnected: true
+  connectivity: 26
+  sam:
+    points_per_side: 32
+    points_per_batch: 64
+    pred_iou_thresh: 0.88
+    stability_score_thresh: 0.95
+    stability_score_offset: 1.0
+    box_nms_thresh: 0.7
+    crop_n_layers: 0
+    crop_nms_thresh: 0.7
+    crop_overlap_ratio: 0.3413333333333333
+    crop_n_points_downscale_factor: 1
+    min_mask_region_area: 0
+    output_mode: binary_mask

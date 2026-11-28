@@ -57,14 +57,14 @@ class TwoWayAttentionBlock(nn.Module):
 
         self.skip_first_layer_pe = skip_first_layer_pe
 
-    def forward(self, queries: Tensor, keys: Tensor, query_pe: Tensor, key_pe: Tensor):
+    def forward(self, queries: Tensor, keys: Tensor, query_pe: Tensor, key_pe: Tensor, query_padding_mask=None):
 
         # Self attention block
         if self.skip_first_layer_pe:
-            queries, _ = self.self_attn(query=queries, key=queries, value=queries, need_weights=False)
+            queries, _ = self.self_attn(query=queries, key=queries, value=queries, need_weights=False, key_padding_mask=query_padding_mask)
         else:
             q = queries + query_pe
-            attn_out, _ = self.self_attn(query=q, key=q, value=queries, need_weights=False)
+            attn_out, _ = self.self_attn(query=q, key=q, value=queries, need_weights=False, key_padding_mask=query_padding_mask)
             queries = queries + attn_out
         queries = self.norm1(queries)
 
@@ -83,7 +83,7 @@ class TwoWayAttentionBlock(nn.Module):
         # Cross attention block, scene embedding attending to clicks
         q = queries + query_pe
         k = keys + key_pe
-        attn_out, _ = self.cross_attn_scene_to_clicks(query=k, key=q, value=queries, need_weights=False)
+        attn_out, _ = self.cross_attn_scene_to_clicks(query=k, key=q, value=queries, need_weights=False, key_padding_mask=query_padding_mask)
         keys = keys + attn_out
         keys = self.norm4(keys)
 
@@ -125,7 +125,7 @@ class TwoWayTransformer(nn.Module):
         )
         self.norm_final_attn = nn.LayerNorm(embedding_dim)
 
-    def forward(self, scene_embedding: Tensor, scene_pe: Tensor, clicks_embedding: Tensor) -> Tuple[Tensor, Tensor]:
+    def forward(self, scene_embedding: Tensor, scene_pe: Tensor, clicks_embedding: Tensor, clicks_padding_mask=None) -> Tuple[Tensor, Tensor]:
 
         # Define initial queries and keys
         queries = clicks_embedding
@@ -133,7 +133,7 @@ class TwoWayTransformer(nn.Module):
 
         # Apply transformer blocks and final layernorm
         for layer in self.layers:
-            queries, keys = layer(queries=queries, keys=keys, query_pe=clicks_embedding, key_pe=scene_pe)
+            queries, keys = layer(queries=queries, keys=keys, query_pe=clicks_embedding, key_pe=scene_pe, query_padding_mask=clicks_padding_mask)
 
         # Apply the final attention layer from the clicks to the scene
         q = queries + clicks_embedding
