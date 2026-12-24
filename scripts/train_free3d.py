@@ -122,7 +122,7 @@ def main():
                 if validation is not None:
                     validation_rows = evaluate(bare, validation, device, data["num_query"])
                     row["val_iou"] = torch.tensor([item["iou"] for item in validation_rows]).mean(0).tolist()
-                name = "epoch_1024_final.pth" if epoch == 1024 else f"epoch_{epoch:04d}.pth"
+                name = "epoch_1024_final.pth" if epoch == epochs == 1024 else f"epoch_{epoch:04d}.pth"
                 atomic_checkpoint(output / name, {"model": bare.state_dict(), "optimizer": optimizer.state_dict(),
                                                   "scheduler": scheduler.state_dict(), "scaler": scaler.state_dict(),
                                                   "epoch": epoch, "config": cfg, "rng_states": states})

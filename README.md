@@ -38,7 +38,7 @@ SAM and MoGe-2 are used **offline** to construct training supervision. Online se
 
 ## Results
 
-Free3D-Pseudo is trained on the standard 1,201-scene ScanNet v2 training split. The manuscript reports 20,316 sampled keyframes and 159,605 exported pseudo instances from 171,250 teacher attempts.
+Free3D-Pseudo is trained on the standard 1,201-scene ScanNet v2 training split. The manuscript reports 20,316 sampled keyframes and 159,605 exported training samples from 171,250 recorded entries.
 
 Results reported in the manuscript, as IoU after five clicks (%, mean ± sample standard deviation over eight seeds):
 
@@ -47,7 +47,7 @@ Results reported in the manuscript, as IoU after five clicks (%, mean ± sample 
 | ScanNet40 | 79.4 ± 0.47 |
 | S3DIS | 84.6 ± 0.55 |
 | KITTI-360 | 74.8 ± 0.84 |
-| ScanNet++ | 66.7 ± 0.66 |
+| ScanNet++ | 66.7 ± 0.65 |
 
 Evaluation uses object-uniform weighting and click budgets of 1, 2, 3, 5, and 10. S3DIS, KITTI-360, and ScanNet++ are held-out evaluation domains, with no target-domain fine-tuning.
 

@@ -1,4 +1,4 @@
-"""Run in the user's specified torch_test container; no dataset/model downloads."""
+"""Synthetic functional checks; no dataset or model downloads required."""
 
 import json
 from pathlib import Path
@@ -170,6 +170,9 @@ class ReproductionChecks(unittest.TestCase):
         self.assertEqual(proposal_support(mask, points, mask_2d=image_mask), "border_or_frame_coverage")
         self.assertEqual(proposal_support(np.array([True, False, True]), points), "fragmented_components")
         self.assertEqual(proposal_support(np.array([True, False, False]),
+                                         np.array([[0, 0, 0], [.01, 0, 0], [1, 0, 0]], np.float32)),
+                         "insufficient_voxel_support")
+        self.assertEqual(proposal_support(np.array([False, True, True]),
                                          np.array([[0, 0, 0], [.01, 0, 0], [1, 0, 0]], np.float32)),
                          "insufficient_voxel_support")
 

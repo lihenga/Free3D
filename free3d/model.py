@@ -11,7 +11,7 @@ from free3d.encoder import SparseEncoder
 
 
 def mask_iou(logits, target, valid=None):
-    prediction, target = logits >= 0, target.bool()
+    prediction, target = logits > 0, target.bool()
     if valid is not None:
         prediction, target = prediction & valid, target & valid
     intersection = (prediction & target).sum(-1)

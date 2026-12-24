@@ -49,7 +49,7 @@ def proposal_support(mask, points, voxel_size=0.05, min_voxels=1,
     foreground = occupied[mask[representative]]
     if len(foreground) < min_voxels or len(occupied) < 2:
         return "insufficient_voxel_support"
-    if mask.all():
+    if mask.all() or len(foreground) == len(occupied):
         return "insufficient_voxel_support"
     if mask_2d is not None:
         border = mask_2d[0].any() or mask_2d[-1].any() or mask_2d[:, 0].any() or mask_2d[:, -1].any()
